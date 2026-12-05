@@ -194,12 +194,14 @@ button.lock:hover { opacity: 1; }
 .tool.gif-btn { font-weight: 800; font-size: 11px; letter-spacing: .5px; color: var(--accent-dark); border-color: var(--line); background: var(--panel); }
 .gif-picker { position: absolute; bottom: 100%; left: 8px; right: 8px; max-width: 420px; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .15); z-index: 5; }
 .gif-search { width: 100%; }
-.gif-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-height: 260px; overflow-y: auto; }
-.gif-item { padding: 0; border: none; background: var(--surface); border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; cursor: pointer; }
-.gif-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gif-grid { display: flex; align-items: flex-start; gap: 4px; max-height: 260px; overflow-y: auto; }
+.gif-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.gif-item { display: block; width: 100%; padding: 0; margin: 0; border: none; background: var(--surface); border-radius: 4px; overflow: hidden; cursor: pointer; }
+.gif-item img { width: 100%; height: auto; display: block; }
 .gif-item:hover, .gif-item:focus-visible { outline: 2px solid var(--accent); }
 .gif-credit { font-size: 10px; font-weight: 700; color: var(--muted); text-align: right; letter-spacing: .3px; }
-.msg-gif { display: block; max-width: min(260px, 100%); height: auto; border-radius: 6px; margin: 4px 0; }
+.msg-gif { display: block; max-width: 100%; border-radius: 10px; overflow: hidden; margin: 4px 0; background: var(--surface); }
+.msg-gif img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Mon profil ---------- */
 .sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(10, 40, 70, .35); display: flex; align-items: flex-end; justify-content: center; }

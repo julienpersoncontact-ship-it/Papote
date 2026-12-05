@@ -212,7 +212,9 @@ function Message({ m, showHeader }: { m: MessageView; showHeader: boolean }): JS
         {m.kind === 'image' && <ImageView m={m} />}
         {m.kind === 'file' && <FileView m={m} />}
         {m.kind === 'gif' && m.gif && (
-          <img className="msg-gif" src={m.gif.url} alt={m.body} title={m.body} width={m.gif.w} height={m.gif.h} loading="lazy" />
+          <span className="msg-gif" style={{ aspectRatio: `${m.gif.w} / ${m.gif.h}`, width: `min(240px, 70vw, ${Math.round((m.gif.w / m.gif.h) * 260)}px)` }}>
+            <img src={m.gif.url} alt={m.body} title={m.body} loading="lazy" />
+          </span>
         )}
         {m.failed && <span className="error"> (non envoyé)</span>}
       </div>

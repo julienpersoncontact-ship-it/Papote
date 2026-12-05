@@ -19,6 +19,29 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType = '
   osc.stop(t + dur + 0.05)
 }
 
+/**
+ * Les navigateurs (surtout Safari sur iPhone) gardent le son coupé tant que l'utilisateur
+ * n'a pas touché la page. Au premier toucher, on « débloque » le son avec un silence,
+ * pour qu'un wizz reçu plus tard s'entende vraiment.
+ */
+export function unlockAudioOnFirstTouch(): void {
+  const unlock = (): void => {
+    try {
+      const a = audio()
+      void a.resume()
+      const src = a.createBufferSource()
+      src.buffer = a.createBuffer(1, 1, 22050)
+      src.connect(a.destination)
+      src.start(0)
+      if (a.state === 'running') events.forEach((e) => window.removeEventListener(e, unlock, true))
+    } catch {
+      /* pas de son disponible */
+    }
+  }
+  const events = ['pointerdown', 'touchend', 'keydown'] as const
+  events.forEach((e) => window.addEventListener(e, unlock, true))
+}
+
 export function playSound(name: SoundName): void {
   try {
     if (audio().state === 'suspended') void audio().resume()
@@ -32,8 +55,11 @@ export function playSound(name: SoundName): void {
         tone(988, 0, 0.3, 'triangle')
         tone(1319, 0.1, 0.45, 'triangle')
         break
-      case 'nudge': // buzzy rattle
-        for (let i = 0; i < 8; i++) tone(i % 2 ? 140 : 175, i * 0.055, 0.06, 'square', 0.08)
+      case 'nudge': // vibreur qui grésille, dans des fréquences que les haut-parleurs de téléphone savent rendre
+        for (let i = 0; i < 14; i++) {
+          tone(i % 2 ? 330 : 415, i * 0.045, 0.05, 'square', 0.11)
+          tone(i % 2 ? 660 : 830, i * 0.045, 0.04, 'sawtooth', 0.04)
+        }
         break
     }
   } catch {

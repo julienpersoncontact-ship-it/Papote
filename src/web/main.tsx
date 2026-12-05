@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import '../renderer/styles.css'
 import './web.css'
 import { app } from '../renderer/backend/app'
+import { unlockAudioOnFirstTouch } from '../renderer/sounds'
 import { papote } from '../renderer/platform'
 import { useApp } from '../renderer/ui/common'
 import { Login } from '../renderer/ui/Login'
@@ -15,6 +16,7 @@ import { useSwipe } from '../renderer/ui/gestures'
 import { applyTheme } from '../renderer/theme'
 
 applyTheme()
+unlockAudioOnFirstTouch()
 
 /**
  * On a phone there is one screen at a time: the contact list, or one conversation on top of it.

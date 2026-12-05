@@ -86,3 +86,8 @@ body.web .contact-text { flex-direction: column; align-items: flex-start; gap: 1
 body.web .contact-name { max-width: 100%; font-size: 16px; }
 body.web .contact-sub { max-width: 100%; font-size: 13px; }
 body.web .contact-status, body.web .contact-pm { font-size: 13px; }
+
+/* GIF sur téléphone : 2 colonnes, sans recadrage, et le panneau ne dépasse jamais de l'écran. */
+body.web .gif-picker { left: 6px; right: 6px; max-width: none; }
+body.web .gif-grid { max-height: min(320px, calc(var(--app-h, 100dvh) * 0.45)); }
+body.web .msg-body:has(> .msg-gif) { padding-left: 0; }
