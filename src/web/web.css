@@ -79,3 +79,10 @@ body.web .typing { height: 16px; }
 /* Petite poignée en haut du menu, pour le tirer vers le bas. */
 .sheet-grip { display: none; }
 body.web .sheet-grip { display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: -6px auto 2px; }
+
+/* Téléphone : nom en haut, statut et message perso en dessous */
+body.web .contact { align-items: center; padding-top: 9px; padding-bottom: 9px; }
+body.web .contact-text { flex-direction: column; align-items: flex-start; gap: 1px; }
+body.web .contact-name { max-width: 100%; font-size: 16px; }
+body.web .contact-sub { max-width: 100%; font-size: 13px; }
+body.web .contact-status, body.web .contact-pm { font-size: 13px; }

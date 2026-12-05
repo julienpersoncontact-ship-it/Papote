@@ -62,9 +62,13 @@ export function ContactList(): JSX.Element {
                   title={`${c.email} — ${STATUS_LABELS[c.status]}`}
                 >
                   <StatusDot status={c.status} />
-                  <span className="contact-name">{c.name}</span>
-                  {c.status !== 'online' && c.status !== 'offline' && <span className="contact-status">({STATUS_LABELS[c.status]})</span>}
-                  {c.personalMessage && <span className="contact-pm"> – <RichText text={c.personalMessage} /></span>}
+                  <span className="contact-text">
+                    <span className="contact-name">{c.name}</span>
+                    <span className="contact-sub">
+                      <span className={`contact-status st-${c.status}`}>{IS_WEB ? STATUS_LABELS[c.status] : `(${STATUS_LABELS[c.status]})`}</span>
+                      {c.personalMessage && <span className="contact-pm">– <RichText text={c.personalMessage} /></span>}
+                    </span>
+                  </span>
                   {c.unread > 0 && <span className="badge">{c.unread}</span>}
                 </div>
               ))}

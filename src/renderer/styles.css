@@ -224,3 +224,11 @@ button.link.danger-link { color: var(--danger); }
 .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .seg { border: none; background: none; color: var(--ink); padding: 8px 4px; border-radius: 7px; font: inherit; min-height: 38px; }
 .seg.on { background: var(--panel); color: var(--accent-dark); font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+
+/* Statut toujours visible dans la liste */
+.contact-text { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex: 1; overflow: hidden; }
+.contact-sub { display: flex; gap: 5px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.contact-pm { overflow: hidden; text-overflow: ellipsis; }
+.contact-status.st-online { color: var(--online); }
+.contact-status.st-busy, .contact-status.st-phone { color: var(--busy); }
+.contact-status.st-away, .contact-status.st-brb, .contact-status.st-lunch { color: #c98a00; }
