@@ -55,3 +55,27 @@ body.web .lock { top: max(10px, env(safe-area-inset-top)); }
 /* Nouvelle version disponible. */
 .update-banner { position: absolute; z-index: 30; left: 50%; bottom: max(78px, calc(env(safe-area-inset-bottom) + 70px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 10px 16px; border: none !important; border-radius: 999px; background: var(--accent-dark) !important; color: #fff !important; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); animation: pop .25s ease-out; }
 @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Plein écran mobile ---------- */
+/* Hauteur réelle de l'écran, qui se réduit quand le clavier s'ouvre (voir trackViewport). */
+html, body { height: var(--app-h, 100dvh); }
+#root { height: var(--app-h, 100dvh); max-width: none; box-shadow: none; }
+@media (min-width: 900px) { #root { max-width: 720px; box-shadow: 0 0 24px rgba(26, 143, 224, .12); } }
+body.web { position: fixed; inset: 0; }
+
+/* La déconnexion est dans le menu ☰ : on rend la place au contenu. */
+body.web .footer { display: none; }
+body.web .contacts { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+
+/* Conversation : messages en plein écran, saisie collée en bas. */
+body.web .conv-screen { will-change: transform; box-shadow: -8px 0 24px rgba(0, 0, 0, .08); }
+body.web .messages { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+body.web .composer-tools { padding: 4px 8px 2px; }
+body.web .composer-row { align-items: flex-end; gap: 8px; padding: 2px 8px 0; }
+body.web .composer-row textarea { height: auto; min-height: 42px; max-height: 132px; border-radius: 21px; padding: 10px 14px; line-height: 1.35; overflow-y: auto; }
+body.web .composer-row .send { flex: none; width: 42px; min-width: 42px; height: 42px; min-height: 42px !important; padding: 0 !important; border-radius: 50% !important; font-size: 18px; line-height: 1; }
+body.web .typing { height: 16px; }
+
+/* Petite poignée en haut du menu, pour le tirer vers le bas. */
+.sheet-grip { display: none; }
+body.web .sheet-grip { display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: -6px auto 2px; }

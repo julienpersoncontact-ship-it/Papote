@@ -28,6 +28,14 @@ export function ConversationWindow({ roomId, win, onBack }: { roomId: string; wi
   const title = contact ? `${contact.name} – Conversation` : 'Conversation'
   useEffect(() => { win.document.title = title }, [title, win])
 
+  // Mobile: the message box grows with the text (up to ~5 lines), like messaging apps.
+  useLayoutEffect(() => {
+    const el = inputRef.current
+    if (!IS_WEB || !el) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, 132)}px`
+  }, [text])
+
   // Keep the view pinned to the newest message unless the user scrolled up.
   useLayoutEffect(() => {
     const el = listRef.current
@@ -173,7 +181,10 @@ export function ConversationWindow({ roomId, win, onBack }: { roomId: string; wi
             ref={inputRef}
             disabled={locked}
             value={text}
-            autoFocus
+            rows={1}
+            placeholder={IS_WEB ? 'Message…' : undefined}
+            enterKeyHint="send"
+            autoFocus={!IS_WEB}
             onChange={(e) => onType(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
@@ -189,7 +200,7 @@ export function ConversationWindow({ roomId, win, onBack }: { roomId: string; wi
               }
             }}
           />
-          <button className="send" onClick={send} disabled={locked || !text.trim()}>Envoyer</button>
+          <button className="send" onClick={send} disabled={locked || !text.trim()} aria-label="Envoyer">{IS_WEB ? '➤' : 'Envoyer'}</button>
         </div>
         {notice && <div className="notice">{notice}</div>}
       </div>

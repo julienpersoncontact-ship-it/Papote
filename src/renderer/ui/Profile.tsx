@@ -1,4 +1,5 @@
 import { useRef, useState, type JSX } from 'react'
+import { useSwipe } from './gestures'
 import { app, describeError } from '../backend/app'
 import { SELECTABLE, STATUS_LABELS, type Status } from '../logic/status'
 import { Avatar, useApp } from './common'
@@ -14,6 +15,8 @@ export function ProfileSheet({ onClose }: { onClose(): void }): JSX.Element {
   const [err, setErr] = useState<string>()
   const [saved, setSaved] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
+  const sheetRef = useRef<HTMLDivElement>(null)
+  useSwipe(sheetRef, 'down', onClose)
 
   const run = async (label: string, fn: () => Promise<void>): Promise<void> => {
     setBusy(label)
@@ -40,7 +43,8 @@ export function ProfileSheet({ onClose }: { onClose(): void }): JSX.Element {
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-label="Mon profil" onClick={(e) => e.stopPropagation()}>
+      <div ref={sheetRef} className="sheet" role="dialog" aria-label="Mon profil" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-grip" aria-hidden="true" />
         <div className="sheet-head">
           <h2>Mon profil</h2>
           <button className="link sheet-close" onClick={onClose} aria-label="Fermer">Fermer</button>

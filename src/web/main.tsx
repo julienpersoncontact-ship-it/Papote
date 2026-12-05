@@ -1,6 +1,6 @@
 // Must stay the first import: it installs the browser version of window.papote.
 import './install'
-import { StrictMode, useEffect, useState, useSyncExternalStore, type JSX } from 'react'
+import { StrictMode, useEffect, useRef, useState, useSyncExternalStore, type JSX } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../renderer/styles.css'
 import './web.css'
@@ -11,6 +11,7 @@ import { Login } from '../renderer/ui/Login'
 import { ContactList } from '../renderer/ui/ContactList'
 import { ConversationWindow } from '../renderer/ui/ConversationWindow'
 import { Logo } from '../renderer/ui/Logo'
+import { useSwipe } from '../renderer/ui/gestures'
 
 /**
  * On a phone there is one screen at a time: the contact list, or one conversation on top of it.
@@ -106,6 +107,35 @@ function NotifyBanner(): JSX.Element | null {
   )
 }
 
+/** A conversation on top of the list; swipe right (or the phone's Back button) to return. */
+function ConversationScreen({ room }: { room: string }): JSX.Element {
+  const ref = useRef<HTMLDivElement>(null)
+  useSwipe(ref, 'right', closeRoom)
+  return (
+    <div ref={ref} className="screen conv-screen">
+      <ConversationWindow key={room} roomId={room} win={window} onBack={closeRoom} />
+    </div>
+  )
+}
+
+/**
+ * Full screen that shrinks with the on-screen keyboard, so the message box stays visible
+ * right above it (iPhone Safari otherwise slides the whole page up).
+ */
+function trackViewport(): void {
+  const vv = window.visualViewport
+  const apply = (): void => {
+    const h = vv ? vv.height : window.innerHeight
+    document.documentElement.style.setProperty('--app-h', `${Math.round(h)}px`)
+    if (vv && vv.offsetTop) window.scrollTo(0, 0)
+  }
+  apply()
+  vv?.addEventListener('resize', apply)
+  vv?.addEventListener('scroll', apply)
+  window.addEventListener('resize', apply)
+}
+trackViewport()
+
 function Main(): JSX.Element {
   const s = useApp()
   const room = useRoom()
@@ -136,11 +166,7 @@ function Main(): JSX.Element {
         <NotifyBanner />
         <ContactList />
       </div>
-      {room && contactExists && (
-        <div className="screen conv-screen">
-          <ConversationWindow key={room} roomId={room} win={window} onBack={closeRoom} />
-        </div>
-      )}
+      {room && contactExists && <ConversationScreen room={room} />}
     </>
   )
 }
