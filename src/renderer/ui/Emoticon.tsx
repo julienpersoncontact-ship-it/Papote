@@ -2,16 +2,12 @@ import type { JSX } from 'react'
 
 /** Papote's own emoticon drawings (inline SVG, 20×20 viewBox). */
 
+// No shared gradient ids: a gradient defined in a hidden screen leaves the other faces empty.
 const Face = ({ children, color = '#ffd23f' }: { children: JSX.Element | JSX.Element[]; color?: string }): JSX.Element => (
   <>
-    <defs>
-      <radialGradient id={`f-${color}`} cx="35%" cy="30%" r="75%">
-        <stop offset="0" stopColor="#fff7c2" />
-        <stop offset="0.45" stopColor={color} />
-        <stop offset="1" stopColor="#e09a00" />
-      </radialGradient>
-    </defs>
-    <circle cx="10" cy="10" r="9" fill={`url(#f-${color})`} stroke="#b37400" strokeWidth="0.8" />
+    <circle cx="10" cy="10" r="9" fill={color} stroke="#b37400" strokeWidth="0.8" />
+    <path d="M3.2 12.5 A7.6 7.6 0 0 0 16.8 12.5 A9 9 0 0 1 3.2 12.5 Z" fill="#e09a00" opacity="0.35" />
+    <ellipse cx="7.2" cy="5.6" rx="3.4" ry="2.2" fill="#fff7c2" opacity="0.7" />
     {children}
   </>
 )

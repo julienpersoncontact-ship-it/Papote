@@ -12,6 +12,9 @@ import { ContactList } from '../renderer/ui/ContactList'
 import { ConversationWindow } from '../renderer/ui/ConversationWindow'
 import { Logo } from '../renderer/ui/Logo'
 import { useSwipe } from '../renderer/ui/gestures'
+import { applyTheme } from '../renderer/theme'
+
+applyTheme()
 
 /**
  * On a phone there is one screen at a time: the contact list, or one conversation on top of it.

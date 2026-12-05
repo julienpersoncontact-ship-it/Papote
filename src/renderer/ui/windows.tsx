@@ -2,6 +2,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { app } from '../backend/app'
 import { papote } from '../platform'
 import { ConversationWindow } from './ConversationWindow'
+import { applyTheme, onThemeChange } from '../theme'
 
 interface OpenConv {
   win: Window
@@ -33,11 +34,14 @@ function openConversation(roomId: string, focus: boolean): void {
     doc.head.appendChild(clone)
   }
   doc.body.className = document.body.className
+  applyTheme(doc)
+  const stopTheme = onThemeChange((t) => applyTheme(doc, t))
   const root = createRoot(doc.getElementById('root')!)
   root.render(<ConversationWindow roomId={roomId} win={win} />)
   open.set(roomId, { win, root })
   win.addEventListener('pagehide', () => {
     root.unmount()
+    stopTheme()
     open.delete(roomId)
   })
   if (!focus) win.blur()

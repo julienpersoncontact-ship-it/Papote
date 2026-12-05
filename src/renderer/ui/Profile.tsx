@@ -3,6 +3,7 @@ import { useSwipe } from './gestures'
 import { app, describeError } from '../backend/app'
 import { SELECTABLE, STATUS_LABELS, type Status } from '../logic/status'
 import { Avatar, useApp } from './common'
+import { getTheme, setTheme, type Theme } from '../theme'
 
 /** "Mon profil": picture, nickname, personal message, status, sign out. */
 export function ProfileSheet({ onClose }: { onClose(): void }): JSX.Element {
@@ -88,6 +89,8 @@ export function ProfileSheet({ onClose }: { onClose(): void }): JSX.Element {
         {saved && <p className="info">C’est enregistré ✓</p>}
         {err && <p className="error">{err}</p>}
 
+        <Appearance />
+
         <Security />
 
         <div className="sheet-foot">
@@ -129,6 +132,39 @@ function Security(): JSX.Element {
           </div>
         ))}
       {verified && s.contacts.length === 0 && <p className="muted">Ajoute un contact pour voir votre code.</p>}
+    </section>
+  )
+}
+
+const THEMES: Array<{ id: Theme; label: string; icon: string }> = [
+  { id: 'light', label: 'Clair', icon: '☀️' },
+  { id: 'dark', label: 'Sombre', icon: '🌙' },
+  { id: 'system', label: 'Système', icon: '⚙️' }
+]
+
+/** Light / dark / system, applied at once and remembered on this device. */
+function Appearance(): JSX.Element {
+  const [theme, setLocal] = useState<Theme>(getTheme())
+  return (
+    <section className="sheet-security">
+      <h3>Apparence</h3>
+      <div className="segmented" role="radiogroup" aria-label="Apparence">
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            role="radio"
+            aria-checked={theme === t.id}
+            className={`seg ${theme === t.id ? 'on' : ''}`}
+            onClick={() => {
+              setTheme(t.id)
+              setLocal(t.id)
+            }}
+          >
+            <span aria-hidden="true">{t.icon}</span> {t.label}
+          </button>
+        ))}
+      </div>
+      {theme === 'system' && <p className="muted">Papote suit le réglage clair ou sombre de ton appareil.</p>}
     </section>
   )
 }

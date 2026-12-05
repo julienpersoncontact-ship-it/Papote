@@ -9,6 +9,9 @@ import { ContactList } from './ui/ContactList'
 import { Toast } from './ui/Toast'
 import { Logo } from './ui/Logo'
 import { installWindowHooks } from './ui/windows'
+import { applyTheme } from './theme'
+
+applyTheme()
 
 function Main(): JSX.Element {
   const s = useApp()

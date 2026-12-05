@@ -8,7 +8,7 @@ body.web { font-size: 15px; -webkit-tap-highlight-color: transparent; overscroll
 .screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .screen[hidden] { display: none; }
 .screen > .contact-window, .screen > .conv { flex: 1; min-height: 0; }
-.conv-screen { z-index: 2; background: #fff; animation: slide-in .18s ease-out; }
+.conv-screen { z-index: 2; background: var(--panel); animation: slide-in .18s ease-out; }
 @keyframes slide-in { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 
 /* Zones sûres (encoche, barre du bas de l'iPhone). */
@@ -21,7 +21,7 @@ body.web button:not(.link):not(.icon-btn):not(.tool):not(.avatar-btn):not(.menu 
 body.web .login-form { max-width: 340px; }
 body.web .icon-btn { width: 40px; height: 40px; font-size: 20px; }
 body.web .contact { padding: 10px 14px 10px 26px; gap: 8px; cursor: pointer; }
-body.web .contact:active { background: #d9ecfb; }
+body.web .contact:active { background: var(--hover); }
 body.web .group-title { padding: 10px 14px; }
 body.web .menu button { padding: 12px 16px; }
 body.web .tool { min-width: 40px; min-height: 40px; }
@@ -31,7 +31,7 @@ body.web .lock { top: max(10px, env(safe-area-inset-top)); }
 .back-btn { flex: none; min-width: 32px; min-height: 40px; background: none; border: none; font-size: 30px; line-height: 1; color: var(--accent-dark); padding: 0 6px 4px 0; margin-left: -4px; }
 
 /* Bandeau notifications. */
-.notify-banner { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: #fff7e0; border-bottom: 1px solid #f0d58a; font-size: 13px; }
+.notify-banner { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--warn-bg); border-bottom: 1px solid var(--warn-line); font-size: 13px; }
 .notify-banner span { flex: 1 1 160px; }
 .notify-banner + .contact-window .me { padding-top: 12px; }
 
@@ -53,7 +53,7 @@ body.web .lock { top: max(10px, env(safe-area-inset-top)); }
 }
 
 /* Nouvelle version disponible. */
-.update-banner { position: absolute; z-index: 30; left: 50%; bottom: max(78px, calc(env(safe-area-inset-bottom) + 70px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 10px 16px; border: none !important; border-radius: 999px; background: var(--accent-dark) !important; color: #fff !important; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); animation: pop .25s ease-out; }
+.update-banner { position: absolute; z-index: 30; left: 50%; bottom: max(78px, calc(env(safe-area-inset-bottom) + 70px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 10px 16px; border: none !important; border-radius: 999px; background: #0b5f9e !important; color: #fff !important; font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); animation: pop .25s ease-out; }
 @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Plein écran mobile ---------- */

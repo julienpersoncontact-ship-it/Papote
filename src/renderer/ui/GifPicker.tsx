@@ -55,7 +55,7 @@ export function GifPicker({ onPick }: { onPick(gif: PickedGif): void }): JSX.Ele
             if (!term) trendingCache = list
             setGifs(list)
           })
-          .catch((e: Error) => setErr(e.message))
+          .catch((e: Error) => setErr(/fetch|network/i.test(e.message) ? 'Pas de connexion à GIPHY pour le moment.' : e.message))
           .finally(() => setLoading(false))
       },
       term ? 450 : 0
