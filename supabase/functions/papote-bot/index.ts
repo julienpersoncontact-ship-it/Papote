@@ -186,7 +186,7 @@ interface Bot {
   privateJwk: JsonWebKey
 }
 
-const env = (k: string): string => Deno.env.get(k) ?? ''
+const env = (k: string): string => (Deno.env.get(k) ?? '').trim()
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 let cached: Bot | null = null
 
@@ -333,7 +333,10 @@ async function onMember(b: Bot, r: MemberRow): Promise<void> {
 }
 
 Deno.serve(async (req) => {
-  if (req.method !== 'POST' || req.headers.get('x-bot-secret') !== env('BOT_HOOK_SECRET') || !env('BOT_HOOK_SECRET')) {
+  const got = (req.headers.get('x-bot-secret') ?? '').trim()
+  const want = env('BOT_HOOK_SECRET')
+  if (req.method !== 'POST' || !want || got !== want) {
+    console.log(`Refusé : méthode ${req.method}, secret reçu ${got.length} car. (${got.slice(0, 3)}…), attendu ${want.length} car. (${want.slice(0, 3)}…)`)
     return new Response('Non autorisé', { status: 401 })
   }
   try {
