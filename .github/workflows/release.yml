@@ -1,12 +1,13 @@
 # Publie une nouvelle version de Papote pour Windows.
-# Se lance quand une étiquette de version est envoyée (ex. v0.3.1) : GitHub compile l'installateur
+# Lancement : onglet Actions → « Version Windows » → Run workflow.
+# Le robot lit le numéro dans package.json (ex. 0.3.1), crée l'étiquette v0.3.1, compile l'installateur
 # et le met dans « Releases ». Les Papote déjà installés le téléchargent tout seuls.
 name: Version Windows
 
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,9 +16,9 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -27,6 +28,18 @@ jobs:
 
       - name: Vérifier (tests)
         run: npm test
+
+      - name: Créer l'étiquette de version
+        shell: bash
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          echo "Version : $TAG"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "L'étiquette $TAG existe déjà."
+          else
+            git tag "$TAG"
+            git push origin "$TAG"
+          fi
 
       - name: Compiler et publier
         run: npm run release
