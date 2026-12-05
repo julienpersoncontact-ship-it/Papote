@@ -1,0 +1,93 @@
+import { useRef, useState, type JSX } from 'react'
+import { app, describeError } from '../backend/app'
+import { SELECTABLE, STATUS_LABELS, type Status } from '../logic/status'
+import { Avatar, useApp } from './common'
+
+/** "Mon profil": picture, nickname, personal message, status, sign out. */
+export function ProfileSheet({ onClose }: { onClose(): void }): JSX.Element {
+  const s = useApp()
+  const me = s.me!
+  const [name, setName] = useState(me.name)
+  const [pm, setPm] = useState(me.personalMessage)
+  const [status, setStatus] = useState<Status>(me.status)
+  const [busy, setBusy] = useState<string | null>(null)
+  const [err, setErr] = useState<string>()
+  const [saved, setSaved] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  const run = async (label: string, fn: () => Promise<void>): Promise<void> => {
+    setBusy(label)
+    setErr(undefined)
+    setSaved(false)
+    try {
+      await fn()
+    } catch (e) {
+      setErr(describeError(e))
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const save = (): void =>
+    void run('Enregistrement…', async () => {
+      const n = name.trim()
+      if (!n) throw new Error('Ton pseudo ne peut pas être vide.')
+      if (n !== me.name) await app.setDisplayName(n)
+      if (pm.trim() !== me.personalMessage) await app.setPersonalMessage(pm.trim())
+      if (status !== me.status) await app.setStatus(status)
+      setSaved(true)
+    })
+
+  return (
+    <div className="sheet-backdrop" onClick={onClose}>
+      <div className="sheet" role="dialog" aria-label="Mon profil" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-head">
+          <h2>Mon profil</h2>
+          <button className="link sheet-close" onClick={onClose} aria-label="Fermer">Fermer</button>
+        </div>
+
+        <div className="sheet-avatar">
+          <Avatar src={me.avatarUrl} name={name || me.name} status={status} size={96} />
+          <button className="secondary" disabled={!!busy} onClick={() => fileRef.current?.click()}>Changer la photo</button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              e.target.value = ''
+              if (f) void run('Envoi de la photo…', () => app.setAvatar(f))
+            }}
+          />
+        </div>
+
+        <label>
+          Pseudo
+          <input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label>
+          Message perso
+          <input value={pm} maxLength={130} placeholder="Ce que tes contacts verront sous ton nom" onChange={(e) => setPm(e.target.value)} />
+        </label>
+        <label>
+          Statut
+          <select value={status} onChange={(e) => setStatus(e.target.value as Status)}>
+            {SELECTABLE.map((st) => (
+              <option key={st} value={st}>{st === 'offline' ? 'Apparaître hors ligne' : STATUS_LABELS[st]}</option>
+            ))}
+          </select>
+        </label>
+        <p className="muted sheet-email">Ton adresse pour être ajouté : <b>{me.email}</b></p>
+
+        <button disabled={!!busy} onClick={save}>{busy ?? 'Enregistrer'}</button>
+        {saved && <p className="info">C’est enregistré ✓</p>}
+        {err && <p className="error">{err}</p>}
+
+        <div className="sheet-foot">
+          <button className="link danger-link" onClick={() => void app.logout()}>Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  )
+}

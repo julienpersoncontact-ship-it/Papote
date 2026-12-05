@@ -1,0 +1,12 @@
+{
+  "name": "Papote",
+  "short_name": "Papote",
+  "description": "La messagerie instantanée façon années 2000, chiffrée de bout en bout.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf5fd",
+  "theme_color": "#1a8fe0",
+  "icons": [{ "src": "./icon.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+}
