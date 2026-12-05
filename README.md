@@ -2,7 +2,7 @@
 
 Messagerie instantanée façon années 2000 (contacts, statuts, wizz, émoticônes, GIF), chiffrée de bout en bout.
 
-- **Web / téléphone** : https://papote-q35x.netlify.app (publié automatiquement par Netlify à chaque envoi sur `main`)
+- **Web / téléphone** : https://julienpersoncontact-ship-it.github.io/Papote/ (publié automatiquement par GitHub Pages à chaque envoi sur `main`)
 - **Windows** : installateur dans [Releases](../../releases), mises à jour automatiques
 
 ## Développement
