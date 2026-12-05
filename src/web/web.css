@@ -49,7 +49,7 @@ body.web .lock { top: max(10px, env(safe-area-inset-top)); }
 /* Petits écrans : on allège l'en-tête de la conversation. */
 @media (max-width: 520px) {
   .conv-to .muted { display: none; }
-  .conv-header { gap: 8px; padding-left: 8px; padding-right: 40px; }
+  .conv-header { gap: 8px; padding-left: 8px; padding-right: 12px; }
 }
 
 /* Nouvelle version disponible. */

@@ -181,3 +181,11 @@ button.lock:hover { opacity: 1; }
 .sheet-email { margin: 0; font-size: 12px; word-break: break-all; }
 .sheet-foot { border-top: 1px solid var(--line); padding-top: 10px; text-align: center; }
 button.link.danger-link { color: var(--danger); }
+
+/* 🔒 Chiffrement (dans Mon profil) */
+.sheet-security { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.sheet-security h3 { margin: 0; font-size: 14px; color: var(--accent-dark); }
+.sheet-security p { margin: 0; font-size: 12px; }
+.safety-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.safety-name { font-weight: 600; }
+.safety-code { flex-basis: 100%; font-size: 15px; letter-spacing: 1px; color: var(--ink); background: #f3f9fe; border: 1px dashed var(--accent); border-radius: 4px; padding: 6px 8px; text-align: center; }

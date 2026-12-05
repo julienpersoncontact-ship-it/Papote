@@ -14,7 +14,6 @@ export function ConversationWindow({ roomId, win, onBack }: { roomId: string; wi
   const version = s.roomVersion[roomId] ?? 0
   const messages = useMemo(() => [...app.messages(roomId)], [roomId, version])
   const locked = s.crypto.kind !== 'verified'
-  const [safety, setSafety] = useState<string | null>(null)
   const typing = s.typing[roomId] ?? []
   const [text, setText] = useState('')
   const [picker, setPicker] = useState<'smileys' | 'gif' | null>(null)
@@ -116,21 +115,7 @@ export function ConversationWindow({ roomId, win, onBack }: { roomId: string; wi
             </div>
           )}
         </div>
-        <button
-          className="lock"
-          title="Conversation chiffrée de bout en bout. Clique pour voir le code de sécurité."
-          onClick={() => void app.safetyCode(roomId).then((c) => setSafety((v) => (v ? null : c ?? 'Indisponible tant que cet ordinateur n’est pas déverrouillé.')))}
-        >
-          🔒
-        </button>
       </header>
-      {safety && (
-        <div className="safety" onClick={() => setSafety(null)}>
-          Code de sécurité : <b>{safety}</b>
-          <br />
-          <span className="muted">Ton contact voit le même code ? Alors personne ne peut lire vos messages.</span>
-        </div>
-      )}
 
       <div
         className="messages"

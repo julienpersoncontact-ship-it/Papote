@@ -88,10 +88,47 @@ export function ProfileSheet({ onClose }: { onClose(): void }): JSX.Element {
         {saved && <p className="info">C’est enregistré ✓</p>}
         {err && <p className="error">{err}</p>}
 
+        <Security />
+
         <div className="sheet-foot">
           <button className="link danger-link" onClick={() => void app.logout()}>Se déconnecter</button>
         </div>
       </div>
     </div>
+  )
+}
+
+/** 🔒 Encryption: one safety code per contact, to compare together (by phone, in person). */
+function Security(): JSX.Element {
+  const s = useApp()
+  const [codes, setCodes] = useState<Record<string, string>>({})
+  const verified = s.crypto.kind === 'verified'
+
+  const show = (roomId: string): void => {
+    if (codes[roomId]) {
+      setCodes(({ [roomId]: _, ...rest }) => rest)
+      return
+    }
+    void app.safetyCode(roomId).then((c) => setCodes((v) => ({ ...v, [roomId]: c ?? 'Indisponible pour le moment' })))
+  }
+
+  return (
+    <section className="sheet-security">
+      <h3>🔒 Chiffrement</h3>
+      <p className="muted">
+        {verified
+          ? 'Tes messages sont chiffrés de bout en bout : seuls toi et ton contact peuvent les lire. Pour en être sûr, comparez ensemble votre code de sécurité.'
+          : 'Cet appareil n’est pas encore déverrouillé : les codes de sécurité s’afficheront ensuite.'}
+      </p>
+      {verified &&
+        s.contacts.map((c) => (
+          <div key={c.roomId} className="safety-row">
+            <span className="safety-name">{c.name}</span>
+            <button className="link" onClick={() => show(c.roomId)}>{codes[c.roomId] ? 'Masquer' : 'Code de sécurité'}</button>
+            {codes[c.roomId] && <code className="safety-code">{codes[c.roomId]}</code>}
+          </div>
+        ))}
+      {verified && s.contacts.length === 0 && <p className="muted">Ajoute un contact pour voir votre code.</p>}
+    </section>
   )
 }
